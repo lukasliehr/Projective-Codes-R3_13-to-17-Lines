@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Showcase13",
+  "solution_module": "Showcase13_WithProofs",
+  "theorem_names": [
+    "Lines13.optimal_13_lines"
+  ],
+  "definition_names": [
+    "Lines13.Point",
+    "Lines13.IsConfiguration",
+    "Lines13.lineAngle",
+    "Lines13.leastAngle",
+    "Lines13.IsContact",
+    "Lines13.Congruent",
+    "Lines13.IsUniqueMaximizer",
+    "Lines13.inDegrees",
+    "Lines13.IsRoot",
+    "Lines13.u",
+    "Lines13.v",
+    "Lines13.x",
+    "Lines13.y",
+    "Lines13.z",
+    "Lines13.X",
+    "Lines13.contacts"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

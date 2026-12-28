@@ -1,0 +1,120 @@
+name = "ProjectiveCodes"
+version = "0.1.0"
+defaultTargets = ["Showcase13", "Showcase13_WithProofs", "Showcase14", "Showcase14_WithProofs", "Showcase15", "Showcase15_WithProofs", "Showcase16", "Showcase16_WithProofs", "Showcase17", "Showcase17_WithProofs"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
+
+# The linters comment on the style of the code only. Errors and the use of `sorry` are reported as always.
+[leanOptions]
+linter.all = false
+
+# The libraries common to all cases. Tammes: triangulations of the sphere, tables of angles, the
+# checkers of the certificates and their soundness theorems, local uniqueness.
+[[lean_lib]]
+name = "Tammes"
+srcDir = "LeanCode"
+globs = ["Tammes.+"]
+
+# Lines: what is new for lines in place of points. Triangulations that are invariant under the
+# antipodal map, the search on the projective plane, certificates with one weight for each pair of
+# opposite edges, local uniqueness for lines.
+[[lean_lib]]
+name = "Lines"
+srcDir = "LeanCode"
+globs = ["Lines.+"]
+
+# Shared: the modules about 14 and 15 lines that the proof for a smaller number of lines uses, too.
+# unpack.py writes the data modules among them into this folder from the archives of
+# LeanCode/Certificates.
+[[lean_lib]]
+name = "Shared"
+srcDir = "LeanCode"
+globs = ["Shared.+"]
+
+# 13 lines: the statement of the theorem, with Mathlib as its only import.
+[[lean_lib]]
+name = "Showcase13"
+srcDir = "13-Lines"
+
+# The same statement with its proof, which imports the libraries Tammes, Lines, Shared and L13.
+[[lean_lib]]
+name = "Showcase13_WithProofs"
+srcDir = "13-Lines"
+
+# The proof for 13 lines: the modules that are stored in 13-Lines/LeanCode/L13 as they are, and
+# the data modules, which unpack.py writes into this folder from the archives of Certificates.
+[[lean_lib]]
+name = "L13"
+srcDir = "13-Lines/LeanCode"
+globs = ["L13.+"]
+
+# 14 lines: the statement of the theorem, with Mathlib as its only import.
+[[lean_lib]]
+name = "Showcase14"
+srcDir = "14-Lines"
+
+# The same statement with its proof, which imports the libraries Tammes, Lines, Shared and L14.
+[[lean_lib]]
+name = "Showcase14_WithProofs"
+srcDir = "14-Lines"
+
+# The proof for 14 lines: the modules that are stored in 14-Lines/LeanCode/L14 as they are, and
+# the data modules, which unpack.py writes into this folder from the archives of Certificates.
+[[lean_lib]]
+name = "L14"
+srcDir = "14-Lines/LeanCode"
+globs = ["L14.+"]
+
+# 15 lines: the statement of the theorem, with Mathlib as its only import.
+[[lean_lib]]
+name = "Showcase15"
+srcDir = "15-Lines"
+
+# The same statement with its proof, which imports the libraries Tammes, Lines, Shared and L15.
+[[lean_lib]]
+name = "Showcase15_WithProofs"
+srcDir = "15-Lines"
+
+# The proof for 15 lines: the modules that are stored in 15-Lines/LeanCode/L15 as they are, and
+# the data modules, which unpack.py writes into this folder from the archives of Certificates.
+[[lean_lib]]
+name = "L15"
+srcDir = "15-Lines/LeanCode"
+globs = ["L15.+"]
+
+# 16 lines: the statement of the theorem, with Mathlib as its only import.
+[[lean_lib]]
+name = "Showcase16"
+srcDir = "16-Lines"
+
+# The same statement with its proof, which imports the libraries Tammes, Lines and L16.
+[[lean_lib]]
+name = "Showcase16_WithProofs"
+srcDir = "16-Lines"
+
+# The proof for 16 lines: the modules that are stored in 16-Lines/LeanCode/L16 as they are, and
+# the data modules, which unpack.py writes into this folder from the archives of Certificates.
+[[lean_lib]]
+name = "L16"
+srcDir = "16-Lines/LeanCode"
+globs = ["L16.+"]
+
+# 17 lines: the statement of the theorem, with Mathlib as its only import.
+[[lean_lib]]
+name = "Showcase17"
+srcDir = "17-Lines"
+
+# The same statement with its proof, which imports the libraries Tammes, Lines and L17.
+[[lean_lib]]
+name = "Showcase17_WithProofs"
+srcDir = "17-Lines"
+
+# The proof for 17 lines: the modules that are stored in 17-Lines/LeanCode/L17 as they are, and
+# the data modules, which unpack.py writes into this folder from the archives of Certificates.
+[[lean_lib]]
+name = "L17"
+srcDir = "17-Lines/LeanCode"
+globs = ["L17.+"]

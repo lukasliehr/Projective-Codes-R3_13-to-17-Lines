@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Showcase16",
+  "solution_module": "Showcase16_WithProofs",
+  "theorem_names": [
+    "Lines16.optimal_16_lines"
+  ],
+  "definition_names": [
+    "Lines16.Point",
+    "Lines16.IsConfiguration",
+    "Lines16.lineAngle",
+    "Lines16.leastAngle",
+    "Lines16.IsContact",
+    "Lines16.Congruent",
+    "Lines16.IsUniqueMaximizer",
+    "Lines16.inDegrees",
+    "Lines16.φ",
+    "Lines16.a",
+    "Lines16.b",
+    "Lines16.X",
+    "Lines16.contacts"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Showcase15",
+  "solution_module": "Showcase15_WithProofs",
+  "theorem_names": [
+    "Lines15.optimal_15_lines"
+  ],
+  "definition_names": [
+    "Lines15.Point",
+    "Lines15.IsConfiguration",
+    "Lines15.lineAngle",
+    "Lines15.leastAngle",
+    "Lines15.IsContact",
+    "Lines15.Congruent",
+    "Lines15.IsUniqueMaximizer",
+    "Lines15.inDegrees",
+    "Lines15.point",
+    "Lines15.α",
+    "Lines15.β",
+    "Lines15.γ",
+    "Lines15.IsRoot",
+    "Lines15.X",
+    "Lines15.contacts"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

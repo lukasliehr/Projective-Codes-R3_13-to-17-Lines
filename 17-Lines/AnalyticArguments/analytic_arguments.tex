@@ -1,0 +1,443 @@
+\documentclass[reqno,a4paper,11pt]{amsart}
+\addtolength{\hoffset}{-0.6cm}
+\addtolength{\textwidth}{1.2cm}
+\numberwithin{equation}{section}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{mathtools}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\hypersetup{hidelinks,pdftitle={Seventeen lines in three dimensions: the arguments of the proof}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\emergencystretch=3em
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\coh}{\operatorname{coh}}
+% names of Lean, which may be broken after a dot
+\makeatletter
+\def\lean@parts#1.#2\@nil{\detokenize{#1}\ifx\relax#2\relax\else.\allowbreak\lean@parts#2\@nil\fi}
+\newcommand{\lean}[1]{{\ttfamily\lean@parts#1.\@nil}}
+\makeatother
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\formal}{\par\smallskip\noindent\textit{Formal statement.}\ }
+\begin{document}
+\title[Seventeen lines in three dimensions]{Seventeen lines in three dimensions:\\ the arguments of the proof}
+\date{December 2026}
+\begin{abstract}
+We prove the least coherence of seventeen lines through the origin and characterize every configuration attaining it. A search on signed triangulations leaves two maps for the same optimal arrangement. On both maps subdivision and contraction of the edge-product intervals give congruence with the reference.
+\end{abstract}
+\maketitle
+
+
+\section{The packing and the statement}\label{statement}
+For unit representatives of lines put $\coh(X)=\max_{i<j}|\ip{X_i}{X_j}|$. The integer table $T$ below specifies an absolute coordinate frame for the reference packing.
+\begin{table}[htbp]\centering\small\caption{Coordinate numerators of the reference table.}\label{coords}
+\begin{tabular}{rrrr}\toprule $i$&$T_{i1}$&$T_{i2}$&$T_{i3}$\\\midrule
+0&$-90944577570$&$-675627546389$&$731612262316$\\
+1&$244310134579$&$-613879629970$&$-750642630051$\\
+2&$371177997038$&$-926122835809$&$67256133609$\\
+3&$-695900492016$&$628295297768$&$347803858539$\\
+4&$141674551081$&$909751556304$&$390231248593$\\
+5&$-246793237680$&$220249020673$&$-943707299287$\\
+6&$740171793073$&$654902914629$&$-152472584910$\\
+7&$-495657728822$&$640710170158$&$-586356456189$\\
+8&$-620673244169$&$-386939146449$&$681940481947$\\
+9&$737247995633$&$12017930769$&$675515330895$\\
+10&$911933564837$&$-65734500314$&$-405038453474$\\
+11&$-296694228583$&$46094829666$&$953859424341$\\
+12&$-299375424996$&$-378938257905$&$-875659837839$\\
+13&$661052198974$&$603785674797$&$445480469989$\\
+14&$-889881947939$&$416901732839$&$-185210863308$\\
+15&$216719235488$&$953638709271$&$-208820461519$\\
+16&$972792508306$&$181317403387$&$144217665398$\\
+\bottomrule\end{tabular}\end{table}
+\begin{theorem}\label{main}
+There exist $c$ and $17$ unit vectors $X_i$ satisfying
+\[
+ 816789630879238\le 10^{15}c\le 816789630879239,\quad
+ \max_{i,j}|X_{ij}-10^{-12}T_{ij}|\le10^{-11}.
+\]
+Their coherence is $c$. Exactly thirty-two unordered pairs attain it. Every set of $17$ lines with coherence at most $c$ is congruent to these lines, allowing signs and relabelling. In particular $c$ is the least possible coherence.
+\end{theorem}
+{\par\raggedright\formal \lean{L17.Lines17}, \lean{L17.table} in \file{L17/Statement.lean}. Conway, Hardin and Sloane gave the numerical packing \cite{chs}.\par}
+
+Existence requires a common zero of the contact and normalization equations. After coordinates are fixed to choose a frame, write the resulting square system in 49 real variables as $F(y)=0$. Let $y_0$ be a rational approximate zero, $J$ a rational approximate derivative and $B$ a preconditioner. In the maximum norm, the certificate bounds $\|I-BJ\|\le a$, $\|B\|\le b$, $\|BF(y_0)\|\le s$ and
+\[
+ \|F(u)-F(v)-J(u-v)\|\le L\|u-v\|
+\]
+on the closed box of radius $r$. The integer tests give $q=a+bL<1$ and $s+qr\le r$. Thus $y\mapsto y-BF(y)$ contracts the box into itself. The check on $I-BJ$ gives invertibility of $B$ and the fixed point solves the equations. The signed contact tests, enclosure of the other products, and the coordinate bounds identify this solution with the asserted reference.
+{\par\raggedright\formal \lean{Tammes.exists_zero} in \file{Tammes/RefFix.lean}, \lean{Lines.exists_refL} in \file{Lines/Ref.lean}, \lean{L17.data_ok}, \lean{L17.exists_X}, \lean{L17.IsX.table_near} in \file{L17/Ref.lean}, \lean{L17.IsX.sepc} and \lean{L17.IsX.card} in \file{L17/Loc.lean}. The integer system is \lean{L17.RefD.data} in \file{L17/RefD.lean}.\par}
+
+The least line angle is the least of $\arccos|\langle X_i,X_j\rangle|$ over distinct pairs. For any separated reference with an attaining pair it is $\arccos c$. Once congruence at the threshold is proved, this angle is the maximum and equality holds exactly up to congruence. {\par\raggedright\formal \lean{Lines.LeastAngle.least_eq} and \lean{Lines.LeastAngle.greatest} in \file{Lines/LeastAngle.lean}.\par}
+
+\section{From lines to a paired triangulation}\label{lift}
+The construction in this section applies to any $n$. Let $0\le c_0<1$. Lift the unit representatives to $2n$ labelled points $Y$ by adjoining their negatives. Denote the fixed-point-free involution on labels by $\tau$. Products of distinct points of the lift are at most $c_0$ when the coherence of the lines is at most $c_0$. If $n+1$ lines at this threshold are impossible, every unit vector $z$ has $\ip{z}{Y_i}>c_0$ for some $i$. Indeed otherwise both signs of each representative have product at most $c_0$ with $z$, and the line of $z$ can be adjoined. This strict covering condition is called saturation.
+{\par\raggedright\formal \file{Lines/Model.lean} proves \lean{Lines.SepL.lift}, \lean{Lines.lift_anti} and \lean{Lines.sat_of_no_more_lines}.\par}
+
+\begin{lemma}
+The convex hull of a saturated lift has a triangulation of its boundary for which $(i,j,k)$ is a positively oriented face if and only if $(\tau j,\tau i,\tau k)$ is. Corresponding sides have the same length and antipodal triangles have the same circumradius and opposite-side angles.
+\end{lemma}
+\begin{proof}
+A facet with unit outward normal $z$ lies in a plane $\ip{z}{x}=h$ where $h=\max_i\ip{z}{Y_i}>c_0$. Thus the origin is interior. The vertices of a facet lie on the circle cut out by its plane on the sphere. The opposite facet has normal $-z$, the same height and the opposite vertices. These are distinct facets, since $h>0$. Choose a fan triangulation in one polygon of each pair and carry its fan across the antipodal map. This triangulates both polygons also when more than three vertices are coplanar. The antipodal map reverses the boundary orientation, which accounts for the transposition in the displayed order of the labels. Radial projection gives a triangulation of the sphere. The face data of opposite triangles agree by the inner-product formulas.
+\end{proof}
+{\par\raggedright\formal \lean{Lines.opp_ne}, \lean{Lines.oppFan_tiles}, \lean{Lines.exists_faceted}, \lean{Lines.isHull_of_faceted} and \lean{Lines.exists_hullA} in \file{Lines/GeoAnti.lean}.\par}
+
+Write $d(v)$ for the number of neighbours of $v$. Euler's formula and the two incidences of each edge give $\sum_v(6-d(v))=12$ on the sphere. The lift has $6n-6$ edges and $4n-4$ triangles. On taking one representative of each orbit we obtain $n$ vertices, $3n-3$ edges and $2n-2$ triangles. For the thresholds used below, $2c_0^2\ge1$. Since an edge product exceeds $2c_0^2-1$, a vertex cannot be adjacent to both lifts of one line. The closed stars of opposite vertices have disjoint vertex sets. At a quotient vertex the degree is that of either lift. In particular
+\begin{equation}\label{euler}
+ \sum_{v\ {\rm mod}\ \tau}(6-d(v))=6 .
+\end{equation}
+{\par\raggedright\formal \lean{Tammes.IsHull.degsum} and \lean{Tammes.Metric.prod_lo} in \file{Tammes/GeoInterface.lean}, \lean{Lines.IsHullA.degree}, \lean{Lines.IsHullA.star_disjoint} and \lean{Lines.IsHullA.degree_sum} in \file{Lines/GeoPair.lean}.\par}
+
+\section{Angles and a certificate inequality}\label{rows}
+Consider one oriented face $f=(i,j,k)$. Its unit normal and plane height define the spherical circumradius $R$ by $\cos R=h$. Write $g_{fe}$ for the Euclidean angle of the chord triangle opposite side $e$. The three angles are positive and sum to $\pi$. If $p_e$ is the product of the endpoints, the chord identity on its circumcircle reads
+\[
+ p_e=1-2(\sin R\sin g_{fe})^2,\qquad
+ \omega_{fe}=\arctan\frac{\cos g_{fe}}{\cos R\sin g_{fe}} .
+\]
+The two terms $\omega_{fe}$ on the sides meeting at $i$ sum to the spherical corner angle at $i$. The corner angles around $i$ sum to $2\pi$. A term $\omega_{fe}$ can be negative for an obtuse chord angle. Convexity of the hull gives the following sign when the two sides of an edge are combined.
+\begin{equation}\label{conv}
+ \omega_{fe}+\omega_{f'e}\ge0 .
+\end{equation}
+The supporting-plane inequality for the fourth vertex of the two triangles proves \eqref{conv}, including the coplanar case.
+{\par\raggedright\formal \lean{Tammes.Half.Face.prod}, \lean{Tammes.Half.Face.gam_sum}, \lean{Tammes.Half.Face.corner} and \lean{Tammes.Half.conv} in \file{Tammes/GeoHalf.lean}, with the vertex sum \lean{Tammes.Metric.sum} in \file{Tammes/GeoInterface.lean}.\par}
+
+\begin{proposition}\label{row}
+Set $x_e=(c_0-p_e)/(1-c_0)$. Give quotient vertices integer weights $w_i$ and give each quotient edge a polynomial $H_e(x)=h_e+k_ex+q_ex^2$ nonnegative on its allowed interval. For each of its two face incidences choose an integer $b_{fe}$. Suppose that for each representative triangle $f$ one has the upper bound
+\begin{equation}\label{face}
+ \sum_{e=ij\ \mathrm{in}\ f}
+ \big[(w_i+w_j+H_e(x_e))\omega_{fe}+b_{fe}x_e\big]
+ \ \le\ M_f/2^{16}.
+\end{equation}
+Then every realization in the indicated intervals satisfies
+\begin{equation}\label{cert}
+ 2\pi\sum_i w_i+\sum_{e}(b_{fe}+b_{f'e})x_e
+ \ \le\ 2^{-16}\sum_f M_f ,
+\end{equation}
+where all three sums range over the quotient.
+\end{proposition}
+\begin{proof}
+First sum \eqref{face} on the sphere, using the same coefficients on opposite lifts. The $w_i$ terms collect exactly one weighted full angle sum at each vertex. The multiplier terms collect $H_e(x_e)(\omega_{fe}+\omega_{f'e})$ on each edge. Dropping these nonnegative terms gives the asserted inequality after division by two. For a transfer put $+b$ on one face incidence and $-b$ on the other. The transfer then cancels on the edge. This choice uses only the two incidences, so it makes sense on the projective plane without an orientation. More generally the residual coefficient in \eqref{cert} can be bounded on the current edge interval.
+\end{proof}
+{\par\raggedright\formal \lean{Lines.Seen.pair} in \file{Lines/CertModel.lean} and \lean{Lines.Pair.MapQ.sum}, \lean{Lines.Pair.one_sound} in \file{Lines/CertPair.lean}.\par}
+
+To verify \eqref{face}, the continuous domain is $0<R<\pi/2$, $\cos R>c_0$, $\sum g_{fe}=\pi$, with $p_e\le c_0$ and the indicated edge intervals. The table uses the following coordinates. Define $\theta$ by
+$\sin\theta\,\sin R=\sqrt{(1-c_0)/2}$ with $0<\theta\le\pi/2$.
+Separation implies $g_i\ge\theta$ and thus $\theta\le\pi/3$. For a table with $m$ angular parts write
+\[
+ s=(\pi/3-\theta)/m,\qquad
+ g_i=\theta+3s u_i,\qquad u_i\ge0,\quad u_1+u_2+u_3=m.
+\]
+At $s=0$ all three angles equal $\pi/3$. For $s>0$ the equations uniquely specify $u_i$.
+The functions that occur on one side are $\omega,x\omega,x^2\omega,x$. All three sides use the same radial parameter. A table encloses the functions throughout each cell, including the error of interpolation between its nodes. The sum constraint on the three angles restricts the triples of cells which can occur together. Integer upper and lower bounds with outward rounding then give a bound for each permitted triple. The coefficients in a row can have either sign. Comparing the resulting upper bounds with $M_f$ certifies the whole face.
+{\par\raggedright\formal \lean{Tammes.FaceK.Tab.cov} in \file{Tammes/FaceCov.lean}, \lean{Tammes.FaceK.cell_bd} in \file{Tammes/FaceGrid.lean}, \lean{Tammes.CertK.rows_sound} in \file{Tammes/MainRow.lean} and \lean{Lines.Pair.face_sound} in \file{Lines/CertPairS.lean}.\par}
+
+\section{Saturation and triangular stars}\label{saturation}
+We work at the rational cutoff $c_0=8167897/10^7$. An independent inequality for eighteen lines supplies saturation for every separated seventeen-line competitor.
+\subsection*{Excluding eighteen lines by a three-point bound}
+For eighteen unit representatives put $u_{ij}=\ip{X_i}{X_j}$. For a polynomial $P(x,y,z)$ sum $P(u_{ij},u_{ik},u_{jk})$ over ordered triples of distinct indices. The certificate constructs a polynomial with a nonnegative sum as follows. Fix the first vector of a triple as polar axis. Represent the component of each remaining vector perpendicular to this axis as a complex number $z_j$. For an integer frequency $h$ and a real polynomial $a$, expand
+\[
+ \left|\sum_{j\ne i} a(u_{ij})z_j^h\right|^2\ge0 .
+\]
+The diagonal contribution can be distributed over the $18-2$ choices of the third index. The off-diagonal contributions depend only on the three pairwise products: the real part of $z_j\overline{z_k}$ is $u_{jk}-u_{ij}u_{ik}$ and its squared modulus is $(1-u_{ij}^2)(1-u_{ik}^2)$. The real parts of its powers satisfy a two-term recurrence. This expresses the summed square as a polynomial sum over triples, up to a positive factor.
+
+For each triple one may further add squares of real polynomials multiplied by any of
+\[
+ 1,\qquad 13343-20000x^2,\qquad 1+2xyz-x^2-y^2-z^2 .
+\]
+The second multiplier follows from $20000c_0^2\le13343$; the third is the determinant of the Gram matrix. All these terms have nonnegative total. Permuting the three indices preserves the sum, so one can average the polynomial over the six permutations of its variables. Its constant coefficient is negative, with magnitude strictly greater than the sum of the absolute values of its nonconstant coefficients after symmetrization. Every monomial has magnitude at most one. The total is therefore strictly negative, a contradiction.
+
+The packed certificate uses parameter $d=12$ (degree bound $2d$), coefficient lanes of $108$ bits and input coefficients of $47$ bits. The three multipliers have five, five and four groups of polynomial squares, respectively. The norm bound prevents carries between lanes. The last comparison reads the symmetrized coefficients at exponent triples in decreasing order with repetitions accounted for.
+{\par\raggedright\formal \lean{Lines.TriK.Tr.E}, \lean{Lines.TriK.G_nonneg}, \lean{Lines.TriK.good_W}, \lean{Lines.TriK.good_Q} in \file{Lines/Triple.lean}, \lean{Lines.TriK.end_sum}, \lean{Lines.TriK.no_lines} in \file{Lines/TripleEnd.lean}, \lean{L17.None18.data} in \file{L17/None18D.lean}. The case calculation and its consequence are \lean{L17.check18} in \file{L17/None18K.lean} and \lean{L17.none18} in \file{L17/None18.lean}.\par}
+
+
+Regularity gives $d\ge3$, and a local angle bound gives $d\le11$. If a vertex has degree ten or eleven, so does its antipode. Mark the two disjoint stars and sum the degree-specific face bounds. The two integer comparisons exclude these degrees, leaving $3\le d\le9$. A three-cycle of edges in the lift may bound one tile, or it may surround the three tiles of a star of degree three. More precisely, for a cyclic ordering $x,u,z$ or its reverse, the latter alternative consists of $(x,u,w),(u,z,w),(z,x,w)$ for one vertex $w$. Thus a search that filled every three-cycle by one triangle would discard an allowed completion. The geometric three-cycle reduction examines a least counterexample on one side of the cycle; it allows precisely the extra link of a degree-three vertex.
+
+If $w$ has degree three, each neighbour has degree at least five. A local face estimate first excludes a $3$--$4$ edge; the regular link and geometry give the lower bound. On marking both lifts of the degree-three star, further face estimates exclude triples of neighbour degrees. In increasing order, every actual triple belongs to the following list of 22 possibilities:
+\[
+\begin{gathered}
+556,\ 557,\ 558,\ 559,\ 566,\ 567,\ 568,\ 569,\ 577,\\578,\ 579,\ 588,\ 666,\ 667,\ 668,\ 669,\ 677,\ 678,\\679,\ 688,\ 777,\ 778.
+\end{gathered}
+\]
+Here a string $ijk$ denotes $(i,j,k)$. Membership is a necessary condition on a completion. In particular a listed triple does not assert existence of a star of that type.
+{\par\raggedright\formal \lean{L17.degrees}, \lean{L17.clique3}, \lean{L17.no34}, \lean{L17.ge5}, \lean{L17.tip} and \lean{L17.tips} in \file{L17/More.lean}; \lean{Tammes.IsHull.Link3} in \file{Tammes/GeoClique3.lean}. The simultaneous statement is \lean{L17.known} in \file{L17/Facts.lean}.\par}
+
+\subsection*{Neighbours of degree four}
+A vertex of degree $4,5,6$ has at most $1,2,3$ neighbours of degree four, respectively. To see the form of the test, write the degrees around the centre as a cyclic word. Too many fours force one of a finite collection of marked face or chain patterns. The face inequalities for each pattern sum to an upper bound smaller than the required weighted angle sum. This excludes every forbidden occurrence, in every rotation and at either lift. There is also a test across an edge: if $(v,a,b)$ and $(v,b,c)$ are consecutive faces and all four degrees are at least four, their sum is at least $19$. A word incompatible with either restriction cannot be the link of a vertex in a realizing hull.
+{\par\raggedright\formal \lean{Lines.Fours.Certificates.neighbours} in \file{Lines/Fours.lean}, \lean{L17.Fours.neighbours} in \file{L17/Fours.lean}, \lean{L17.Diamond.sum19} in \file{L17/Diamond.lean}, \lean{L17.Known.stars} in \file{L17/Facts.lean}.\par}
+
+\section{Prices for stars}\label{pricing}
+A degree profile gives the number of quotient vertices of each degree. Fix one profile. A star is described by the degree of its centre and the cyclic word of degrees of its neighbours. A price table assigns nonnegative integers to patterns in these words. A pattern may leave some degrees unspecified. The price inequality has the following form.
+
+\begin{lemma}\label{pricelemma}
+For the certified table and budget $B$ of a degree profile there is a nonnegative integer $s_v$ at each quotient vertex such that $\sum_v s_v\le B$. If a pattern matches the star of $v$, its listed price is at most $s_v$.
+\end{lemma}
+\begin{proof}
+Use a row with vertex weights determined by degree. On a given triangle the three vertex degrees and the degrees of the three opposite vertices across its sides determine an upper bound. Distribute this bound by a table of corner shares. At a centre, a share depends on its degree and the degrees of four successive neighbours. Requirements on the three shares of a triangle are checked for every admissible assignment of its six labels. The reversal identity for a share ensures that the opposite star has the same total payment.
+
+More explicitly, let $P_v$ be the sum of the integer corner shares at $v$ and $C_{d(v)}$ the table's offset for its degree. Summation of the triangle inequalities gives, on the sphere,
+\[
+ 0\le S_v=P_v-C_{d(v)},\qquad \sum_v S_v\le2U .
+\]
+Here the individual lower bounds follow from the star tests and $U$ is the sum of the degree allowances with the prescribed quotient multiplicities. A negative $U$ excludes the profile. Otherwise fix the positive table divisor $h$ and put $s_v=\lfloor S_v/h\rfloor$. The budget comparison is $U<h(B+1)$. Opposite stars have equal $S_v$, so summing the integer $s_v$ on one representative per pair gives at most $B$. To certify an entry of price $t$, enumerate the star words compatible with the pattern and the multiplicities and check $ht\le S_v$ in each. Consequently a matching price can be charged once at each quotient star.
+\end{proof}
+{\par\raggedright\formal \lean{Lines.Price.ent_ok}, \lean{Lines.Price.slk_sum}, \lean{Lines.Price.pay_anti}, \lean{Lines.Price.prices_of}, \lean{Lines.Price.Prices.dict} and \lean{Lines.Price.Prices.empty} in \file{Lines/Price.lean}.\par}
+
+In the enumeration below, the star dictionary records words that are already impossible. Its ordinary prices may therefore all be taken to be zero. The geometric bounds for the lengths and the rows excluding small partial triangulations are checked separately.
+{\par\raggedright\formal \lean{Lines.Gen.dict_bad} in \file{Lines/SrchJoin.lean}.\par}
+
+\section{Excluding a degree list before enumeration}\label{emptyclasses}
+Let $q_d$ be the number of quotient vertices of degree $d$. The conditions $\sum_d q_d=n$ and $\sum_d(6-d)q_d=6$ follow from Euler's formula. Give a weight and a corner price to each degree, and a symmetric convexity multiplier to each pair of endpoint degrees. Sum the inequalities for the admissible degree triples on the lift and divide by two. Each resulting vector of integer gains $t_d$ gives $\sum_d q_dt_d\le0$. Finite enumeration tests this condition on every nonnegative solution of the two equations. For a profile that survives these common inequalities, a negative total allowance in the star-price test excludes the whole profile. Together these two tests leave $258$ degree profiles. Every separated hull at $c_0$ has one of them.
+{\par\raggedright\formal \lean{Lines.Price.gains_cut} in \file{Lines/PriceDeg.lean}, \lean{Lines.Price.cover_fast} in \file{Lines/PriceCov.lean}, \lean{L17.Cl.cut} and \lean{L17.Cl.lists_ok} in \file{L17/Cuts.lean}, \lean{L17.classes} in \file{L17/Classes.lean}.\par}
+
+\section{Enumeration on the projective plane}\label{search}
+Fix a degree profile. A partial map is a table of turns. A nonzero entry $t(i,j)=k$ records a positively oriented face of the spherical lift. It determines both its cyclic permutations and the entries for $(\tau j,\tau i,\tau k)$. A realization of a partial map in a fixed triangulation $T$ includes an injection from all its used signed labels to vertices of $T$, commuting with $\tau$ and respecting all recorded turns. It also respects assigned degrees, the unused capacities of the degree classes. Thus a partial map can describe pieces that cross from one sheet to the other without a choice of orientation for the quotient.
+{\par\raggedright\formal \lean{Lines.Gen.Part} in \file{Lines/GenPart.lean} and \lean{Lines.Gen.Real} in \file{Lines/GenSt.lean}.\par}
+
+Choose a vertex of the designated root degree. Read its neighbours in cyclic order from any incident dart. Rotating the starting dart rotates the degree word. Passing to the antipodal vertex reverses the order up to rotation. The root check covers a representative of every possible cyclic word up to these operations and constructs the entire fan of the root. Hence a realization of any candidate $T$ occurs in at least one initial state.
+{\par\raggedright\formal \lean{Lines.Gen.root_ok} and \lean{Lines.Gen.every_ok} in \file{Lines/GenRoot.lean}.\par}
+
+At an unfilled turn, consider the third vertex of the actual face in $T$. If its orbit has been named, the search considers its signed label. If neither sign has been named, assign the next fresh pair of labels, choosing its positive label to be this vertex. Recording the face and its antipode extends the realizing injection. An assigned degree can be branched on in the same way, since the true degree is among the remaining alternatives. A conflicting turn, an exceeded degree capacity, an excluded star, a failed length test or the occurrence of a forbidden partial map cannot discard this realization. When the cyclic link closes, the checker tests its word against the forbidden list. The pivot choices and the splitting of the search into units need not have any particular efficiency for this argument. Each accepted operation preserves the alternative that the real triangulation is already accounted for or still has a state on the search list.
+{\par\raggedright\formal \lean{Lines.Gen.face_ok}, \lean{Lines.Gen.pay_ok}, \lean{Lines.Gen.step_ok} and \lean{Lines.Gen.runs_ok} in \file{Lines/GenStep.lean}.\par}
+
+At a completed map a proposed permutation must respect the antipodal pairs and send each recorded triangle to a face of $T$. Distinct darts and the degree sum give equality of the face lists up to rotation of triangles. A continuation into another search unit is accepted only with its recorded starting state. Induction over the units, followed by the root-word cover, consequently proves that every realizable triangulation appears in the final list with a signed isomorphism. This proves exhaustiveness without having to prescribe a unique construction history for a triangulation.
+{\par\raggedright\formal \lean{Lines.Gen.shows_list}, \lean{Lines.Gen.isMap_ok}, \lean{Lines.Gen.unit_ok} in \file{Lines/GenEnd.lean}, \lean{Lines.Gen.un} and \lean{Lines.Gen.class_done} in \file{Lines/SrchJoin.lean}.\par}
+
+\subsection*{One enumeration for several degree profiles}
+Let $\mathcal D$ be a nonempty family of profiles with a common least degree.
+Write $q_d$ for the number of lines of degree $d$ in profile $q$, and set
+$Q_d=\max_{q\in\mathcal D}q_d$. Use the $Q_d$ as initial capacities.
+There need not be a triangulation with profile $Q$. For completeness it suffices
+that a triangulation with profile $q$ can follow every step it took with capacities
+$q_d$. The larger capacities allow that choice both when the root fan is formed and
+when the degree of a new vertex is assigned.
+
+There is a stronger test once some degrees are known. Let $a_d$ be the number of
+distinct named lines already assigned degree $d$. In a realization of profile $q$
+the two lifts of each such line are distinct vertices of degree $d$, so
+$2a_d\le 2q_d$. Thus all possible profiles of this state belong to
+\[
+  \bigcap_d\{q\in\mathcal D:q_d\ge a_d\}.
+\]
+If this intersection is empty the state has no realization in the family.
+An open vertex whose full degree has already been assigned contributes to $a_d$.
+An unassigned degree contributes to none of these counts. For each degree and
+each count the certificate stores the set of profiles meeting that count as bits
+of an integer. Intersecting these sets tests the condition without making a
+separate branch for every profile.
+{\par\raggedright\formal \lean{Lines.Gen.Real.cn_card}, \lean{Lines.Gen.ex_fit} and \lean{Lines.Gen.class_fam} in \file{Lines/SrchFit.lean}; the version with a variable number of bits is \lean{Lines.Gen.fit_fam} in \file{Lines/SrchFam.lean}.\par}
+
+\section{Exclusions on a partial map}\label{partial}
+\subsection*{Lengths on unions of paths and stars}
+Write $y_e=10^6 x_e$ on quotient edges. A face inequality with a uniform length coefficient gives $\sum_e y_e\le B$. The supporting plane of an incident face gives $p_e\ge 2c_0^2-1$, whence $0\le y_e\le 10^6(1+2c_0)\le C$. Consider a path of $r$ edges from $a$ to $\tau a$ in the lift. The spherical triangle inequality gives $\sum\arccos p_e\ge\pi$. All edge products are positive at this cutoff. Concavity of $\arccos$ on $[0,1]$ implies $\sum p_e\le r\cos(\pi/r)$, giving a lower bound for the sum of the $y_e$ along the path. A complete star has a corresponding lower bound obtained by summing the corner estimates around its centre. At degree at most five it uses the rim edges, and at degree at least six the spokes. The tables for this case use
+\[
+\begin{aligned}
+ (B,C)&=(13103000,2633580),\\
+ (t_3,t_4,t_5,t_6)&=(5101680,3188168,1276200,589239),\\
+ (t_7,t_8,t_9)&=(2485952,4382666,6279494),\\
+ (s_3,s_4,s_5)&=(5187312,2394688,212125).
+\end{aligned}
+\]
+Here $t_d$ is the star bound at degree $d$ and $s_r$ is the path bound at length $r$, all in the units of $y_e$.
+
+Let $S_j$ be the list of quotient edges of a certified star or path and $h_j$ its lower bound. Each satisfies $\sum_{e\in S_j}(C-y_e)\le C|S_j|-h_j$, counting occurrences. Let $U$ be the union of the underlying edges. Since $C-y_e\ge0$, summing the deficits on $U$ counts each at most as often as summing them on the lists. Consequently
+\[
+ C|U|-\sum_j(C|S_j|-h_j)\ \le\ \sum_{e\in U}y_e\ \le\ B.
+\]
+The search closes the branch if the first quantity exceeds $B$. It verifies the specified signed paths, the closed cyclic links and their degrees, and the known edges in the state. It identifies an edge with its reversed and antipodal representatives when counting $|U|$. The test applies with arbitrary overlaps between demands.
+{\par\raggedright\formal \lean{Lines.IsHullA.path_prod} in \file{Lines/GeoPath.lean}, the case bounds in \file{L17/SparseL.lean}, \lean{Lines.Gen.okLen_sound} in \file{Lines/GenLen.lean} and \lean{L17.Gen.exits_sound} in \file{L17/Len.lean}.\par}
+
+\subsection*{A forbidden partial triangulation}
+Fix the degree histogram $(q_d)$. A pattern $P$ consists of oriented triangles with signed labels and a list of prescribed degrees. An occurrence in a spherical hull is a map $\psi$ on labels, injective on the labels of its faces and their opposites, such that $\psi(\bar a)=\tau\psi(a)$. Each listed triple must be a triangle of the hull in its stated cyclic order. Each prescribed degree must be the full degree of its image. Other turns and degrees may take any values allowed by the hull and the histogram. In particular, a vertex on the boundary of the pattern can have further neighbours.
+{\par\raggedright\formal \lean{Lines.Forbid.Pat} in \file{Lines/ForbidPat.lean}, \lean{Lines.Forbid.Embeds} and \lean{Lines.Forbid.None} in \file{Lines/Forbid.lean}.\par}
+
+Here is an inequality that can rule out every occurrence of $P$. Use one representative of each antipodal face pair in $P$. Write $k_v$ for the number of its corners at the quotient vertex $v$. Let $w_d$ be the weight of an ordinary vertex of degree $d$, and $P_d$ the price of an ordinary corner, in angle units. Give each named vertex a weight $s_v$ for its corners in $P$. For every listed face $f$, verify \eqref{face} with its own bound $m_f=M_f/2^{16}$ and the weights $s_v$. For every unlisted face with degree triple $i,j,k$, verify the same inequality with the weights $w_d$ and upper bound $P_i+P_j+P_k$. This last test ranges over every unordered triple compatible with the multiplicities $q_d$. It applies also to an unlisted face whose vertices are all named.
+
+Use a common nonnegative quadratic $H_0$ on ordinary edges and charge $-z$ on every unlisted side, with $z\ge0$. An edge can have its own nonnegative convexity polynomial only when both incident sides are listed. For a listed incidence write $b_{fe}$ for its length coefficient. Choose nonnegative multipliers $\mu_j$ for certified path or complete-star bounds $\sum_{e\in S_j}x_e\ge t_j$, counting edges with their multiplicities. On each edge require
+\[
+  \sum_{(f,e)\ {\rm listed}}(b_{fe}+z)\ \ge\
+       \sum_j \mu_j\,\mathrm{mult}_{S_j}(e).
+\]
+The left side here sums only incidences on that edge. The combined coefficient of $x_e$ over its two sides is this left side minus $2z$.
+
+\begin{proposition}
+In the following inequality $B$ and $t_j$ are in units of $x_e$. Thus $B$ is the upper bound for $\sum_e x_e$ on quotient edges. Suppose every corner angle is in $[l,u]$. For a named vertex and a possible degree $d$, put
+\[
+ I_v(d)=[k_vl,k_vu]\cap
+  [2\pi-(d-k_v)u,\;2\pi-(d-k_v)l].
+\]
+Every realization of the pattern satisfies
+\begin{align*}
+ &\sum_d q_d(2\pi w_d-dP_d)
+ +\sum_v\min_{d,A}\{k_vP_d+(s_v-w_d)A\}\\
+ &\qquad+\sum_j\mu_j t_j-2zB\ \le\ \sum_{f\in P}m_f .
+\end{align*}
+The second sum is over named quotient vertices. For each, the minimum ranges over possible degrees and $A\in I_v(d)$ with nonempty interval. It suffices to bound the expression below for every admissible degree. A prescribed degree is used exactly. Otherwise the checker allows every degree with enough incident edges and an unused place in the histogram.
+\end{proposition}
+\begin{proof}
+Sum the face inequalities on the lift and divide by two. Distinct listed darts ensure that no listed face pair is counted twice. Of the $2n-2$ quotient faces precisely $|P|$ have their own bounds. The generic price $dP_d$ counts every corner at a vertex. Subtract the $k_v$ generic prices already counted there when replacing its listed face bounds. The total angle at that vertex is $2\pi$. Its listed corners therefore contribute the weight correction $(s_v-w_d)A$, where their actual angle sum $A$ belongs to $I_v(d)$. These replacements give the first two sums on moving all generic prices to the left. On each of the $3n-3$ quotient edges the same polynomial multiplies the two half-angle terms; their sum is nonnegative by \eqref{conv}. The edge balance, $x_e\ge0$ and the budget give the remaining lower bound. All contributions from the two lifts are equal, including those at degree three.
+\end{proof}
+In the integer test the real corner prices are the stored integers divided by $2^{16}$. The checker uses outward bounds for $2\pi$ and both endpoints of the angle interval. The packed certificate has two tests. The common test verifies every permitted ordinary degree triple for the same grid, histogram, ordinary weights and prices. The row test verifies its shape, every listed face and a strictly positive lower bound for the left side minus the right side. Both tests are hypotheses of the table theorem. Hence the pattern has no occurrence in any hull of this class. Deleting a face or a prescribed degree while looking for a shorter certificate changes these tests. The final row is checked on the reduced pattern with its new boundary edges, missing triangles and possible degrees. A certificate for the larger pattern alone would give no such implication.
+{\par\raggedright\formal \lean{Lines.Forbid.tiles} in \file{Lines/ForbidSum.lean}, \lean{Lines.Forbid.balance} in \file{Lines/ForbidLen.lean}, \lean{Lines.Forbid.miss}, \lean{Lines.Forbid.rowOK} in \file{Lines/ForbidK.lean} and \lean{Lines.Forbid.rowOK_sound} in \file{Lines/ForbidOk.lean}, with \lean{Lines.Forbid.rows_sound} in \file{Lines/ForbidCase.lean}.\par}
+
+To close a search branch, the certificate specifies a table index and the signed images of the pattern vertices. The checker verifies distinct underlying vertex images, their recorded turns and each prescribed degree in the partial map. Every realization of this state would give an occurrence in the hull. The same row excludes a mirror image. Indeed, if the reversed faces occur under $\psi$, use $a\mapsto\tau\psi(a)$. The antipodal involution reverses the order of every triangle, preserves degrees and preserves injectivity. This gives an occurrence of the original oriented pattern. Thus a table with one entry per pattern proves both exclusions.
+{\par\raggedright\formal \lean{Lines.Forbid.okN_embeds} and \lean{Lines.Forbid.exitN_sound1} in \file{Lines/GenForbid.lean}, \lean{Lines.Gen.Tab} and \lean{Lines.Gen.ex_forbid} in \file{Lines/SrchForbid.lean}.\par}
+
+\subsection*{One forbidden-pattern row for a family}
+A single pattern may be excluded for every profile in $\mathcal D$. For a given profile first compare the multiplicities of its prescribed degrees with $q_d$. Excess multiplicity alone rules out an embedding. Otherwise use the same face bounds, weights and edge charges in the row inequality above, checking the ordinary triangle inequalities for all degree triples that can occur. The multiplicities in the baseline sum and the admissible degrees at an open vertex still depend on the actual profile. The final strict inequality must hold for every profile still compatible with the pattern. It would be insufficient to check this inequality on the envelope $Q$. The integer table can share face comparisons across profiles, and a pattern that fails the multiplicity test in every profile needs no geometric row. Each batch of search units uses a local list of patterns with a proof that every member is absent.
+{\par\raggedright\formal \lean{Lines.Forbid.rowsF_sound} in \file{Lines/ForbidFast.lean}, \lean{L17.Fam4.part} in \file{L17/Fam4.lean} and the block theorem \lean{L17.Fam4.blkH} in \file{L17/Fam4H.lean}; the search reads the table by \lean{Lines.Gen.ex_forbidF} in \file{Lines/SrchForbidF.lean}.\par}
+
+\subsection*{A cycle and a crossing path}
+The following test takes place on the lifted sphere. Suppose the known edges
+contain an oriented simple cycle $A$ and a path $B$ between two vertices of
+$A$. Its internal vertices are distinct and lie off $A$. At each endpoint
+the known turns in the link determine on which side of $A$ the incident edge
+of $B$ lies. A path which starts on one side and ends on the other excludes
+the state.
+
+Indeed, the oriented edges of $A$ have zero boundary. The spherical filling
+property supplies a potential on oriented faces whose jump, from one face
+to its neighbour across an edge, is the signed multiplicity of that edge in
+$A$. The potential is constant along either side of $A$, and its two values
+there differ by one. At any interior vertex of $B$ the incident faces all
+have the same potential, since none of their intervening edges belongs to $A$.
+Following $B$ therefore gives equal potentials at its two ends on the sides
+specified by the link tests. This contradicts the unit jump.
+{\par\raggedright\formal \lean{Lines.Gen.Cy.pot}, \lean{Lines.Gen.Cy.side_ok}
+and \lean{Lines.Gen.Cy.okJ_false} in \file{Lines/SrchCyc.lean}.\par}
+
+\subsection*{Reusing a completed partial state}
+Suppose every realization of a previously checked partial state satisfies a
+conclusion $H$. Record its signed triangles and its specified degrees as a
+pattern. To use it again, the checker reconstructs the earlier state from the
+pattern and verifies an embedding of the pattern in the current state.
+Composing with a realization of the current state then gives a realization of
+the earlier one, and hence $H$. When the proof at the earlier state uses the
+order of root stars, $H$ retains the corresponding alternative that an earlier
+star occurs. This allows different branches to share a proof.
+{\par\raggedright\formal \lean{Lines.Gen.done_tab} and \lean{Lines.Gen.ex_done}
+in \file{Lines/SrchDone.lean}.\par}
+
+\subsection*{Ordering the possible root stars}
+Order the possible degree words at a vertex of least degree as
+$W_0,\ldots,W_{s-1}$. The root check covers every such star up to changing
+the first neighbour and reversing the word. A rotation changes the initial
+dart. Reversal is realized on the opposite lift. Let $E_i(T)$ mean that a star
+with word $W_j$ for some $j<i$ occurs somewhere in $T$.
+
+For root $i$ the required conclusion is $G(T)\lor E_i(T)$, where $G(T)$
+means that $T$ is accounted for by the terminal maps. The dictionary of this
+root may therefore stop a branch when it finds an earlier word at any vertex.
+A word with unspecified letters can be used only when every completion in the
+allowed degrees is either geometrically impossible or an earlier word up to
+rotation and reversal. The rows for forbidden partial triangulations still hold
+throughout the family; they require no assumption on these earlier words.
+
+For completeness take the least index $i$ of any word that occurs in $T$.
+It exists by the root cover. Choose an occurrence as the initial star. The
+verification for this root gives $G(T)\lor E_i(T)$, and the second alternative
+contradicts the choice of $i$. Groups of roots can use just the words preceding
+the whole group, since $E_j(T)$ implies $E_i(T)$ whenever $j\le i$.
+{\par\raggedright\formal \lean{Lines.Gen.Early}, \lean{Lines.Gen.dict_early}, \lean{Lines.Gen.famOrd} in \file{Lines/SrchStar.lean}; \lean{L17.Fm4o.fin} in \file{L17/Fm4o.lean} and \lean{L17.Fm5o.fin} in \file{L17/Fm5o.lean}.\par}
+
+The three families contain $118$, $119$ and $21$ profiles with least degree three, four and five. Together these account for all $258$ profiles. For the $119$ profiles the compatibility test uses a mask of $128$ bits; for the $21$ profiles it uses $64$ bits. In both tests a possible profile retains its bit in the intersection for every degree.\par
+{\par\raggedright\formal \lean{Lines.Gen.Real.fitW} and \lean{Lines.Gen.fit_fam} in \file{Lines/SrchFam.lean}.\par}
+
+Every branch of the least-degree-three family closes. Its join covers $70$ root words and $142$ continuation states across $13$ batches. The ordered lists for least degrees four and five have $194$ and $267$ root words. Their proofs link $5853$ and $4620$ continuation states in $345$ and $256$ batches. These two families return $1145$ and $270$ signed face lists, respectively. Two are the face types of the reference. The other $1413$ are listed for exclusion.
+
+A search unit verifies one starting state, with explicit continuations. The word count includes the padding that keeps the two words of a face instruction together.
+
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+Least degree & Profiles & Units & Stored words & Crossing exits\\\midrule
+3 & $118$ & $212$ & $341\,365$ & $0$\\
+4 & $119$ & $11\,389$ & $12\,720\,515$ & $5\,533\,768$\\
+5 & $21$ & $6\,990$ & $6\,654\,613$ & $2\,908\,328$\\
+\midrule
+Total & $258$ & $18\,591$ & $19\,716\,493$ & $8\,442\,096$\\
+\bottomrule\end{tabular}\end{center}
+
+{\par\raggedright\formal \lean{L17.Jn3.fam}, \lean{L17.Jn4.fam} and \lean{L17.Jn5.fam} in \file{L17/Jn3.lean}, \file{L17/Jn4.lean} and \file{L17/Jn5.lean}, with \lean{L17.Gen.iso0}, \lean{L17.Gen.iso1} and \lean{L17.Gen.search} in \file{L17/Gen.lean}.\par}
+
+\section{Certificates for a completed map}\label{endmaps}
+Once a signed face list is fixed, its edge products are real variables. A box assigns an interval to each $x_e$. At the root each lower bound is zero and there is no extra upper bound. Finite endpoints of the search boxes are integers divided by $1024$. The face inequalities \eqref{face} are applied to the part of the face domain consistent with those intervals. A row excludes the box when the lower bound on the left of \eqref{cert} strictly exceeds the upper bound on the right. The map and the two incidences of every edge are checked before the row can be used.
+
+A tree either excludes a box by one row, divides one edge interval at a stated endpoint, or sends the box to a stated exit. If a checked symmetry preserves the current box and sends an edge to the split edge, the branch with the first choice of bound also covers the corresponding choice for its image. The complementary branch may therefore enforce the other bound on all images simultaneously. If an actual realization exists, either a relabelled copy occurs in the first branch or it satisfies all the bounds of the second. Subdivision across any number of levels preserves this property, including configurations at a cut endpoint. An empty exit list proves impossibility. For a nonempty exit list at least one of the specified boxes must contain a relabelled realization.
+{\par\raggedright\formal \lean{Lines.Pair.one_sound} in \file{Lines/CertPair.lean}, \lean{Lines.Pair.Cfg.sym}, \lean{Lines.Pair.run_sound}, \lean{Lines.Pair.into_of_run}, \lean{Lines.Pair.start} and \lean{Lines.Pair.Into.out} in \file{Lines/CertPairTree.lean}.\par}
+
+\subsection*{Two cutoffs and alternative terminal maps}
+Use the rational $c_1=816789631/10^9$ for the tighter edge certificates. Direct comparison of the reference interval gives $c\le c_1\le c_0$. Saturation and enumeration use $c_0$; every competitor at $c$ is separated also at $c_1$. With the same labelled hull one may thus evaluate the terminal rows at $c_1$. Each map in the excluded list must be impossible, and each map in the list of allowed ends must imply congruence. Only one such end need apply to any given competitor. The ordinary census at seventeen lines is $32$ quotient triangles and $48$ quotient edges per map.
+{\par\raggedright\formal \lean{Lines.unique_low} in \file{Lines/CertLow.lean}. The narrow local alternatives are \lean{L17.IsX.local_unique0}, \lean{L17.IsX.local_unique1}, \lean{L17.IsX.local_unique2}, \lean{L17.IsX.local_unique3} in \file{L17/Loc.lean}.\par}
+To tighten an edge bound, split its interval at a rational grid endpoint. A row excludes the entire closed child on one side of the endpoint. Every surviving realization therefore belongs to the other child, where the proof continues with the narrower interval. Each such row is checked on the box for which it is used.
+{\par\raggedright\formal \lean{Lines.Pair.one_sound} in \file{Lines/CertPair.lean} and \lean{Lines.Pair.run_sound} in \file{Lines/CertPairTree.lean}.\par}
+
+The $1413$ nonreference maps require $315\,907$ excluding rows. In $793$ cases one row suffices. The other $620$ have subdivision trees, the largest with $77\,707$ rows.
+{\par\raggedright\formal \lean{L17.COut.out} in \file{L17/COut.lean}.\par}
+
+The first reference-map tree excludes $29\,465$ boxes by rows. Its geometric leaves lie in the regions of $V_0$ and $V_3$ at $215$ and $97$ occurrences. For the second tree there are $57\,758$ excluding rows, with $174$ geometric leaves in the region of $V_1$ and $113$ in the region of $V_2$. Different leaves may use the same geometric box.
+{\par\raggedright\formal \lean{L17.CEnd0.ends_ok}, \lean{L17.fin0} in \file{L17/CEnd0.lean} and \lean{L17.CEnd1.ends_ok}, \lean{L17.fin1} in \file{L17/CEnd1.lean}.\par}
+
+\section{Local uniqueness from edge products}\label{local}
+Consider a fixed oriented triangulation and two configurations, the reference and a competitor in its prescribed neighbourhood. The spherical corner angle at $i$ in $(i,j,k)$, expressed in the three products $x=p_{jk}$, $y=p_{ij}$ and $z=p_{ik}$, is
+\[
+ A(x,y,z)=\arccos\!\left(\frac{x-yz}{\sqrt{(1-y^2)(1-z^2)}}\right).
+\]
+Write $\delta_e$ for competitor minus reference product. If $e$ is a contact in the chosen lift, the reference product is $c$, and separation at $c$ gives $\delta_e\le0$.
+Multiply the corner sum at each vertex by a weight and sum over vertices. The values for the reference and the competitor agree. In the local checker this equality follows from the common orientation of the triangles and bounds on the corner angles that force a single turn of each link. The strict cosine tests give corner angles strictly below $\pi/2$ or $2\pi/3$ where indicated. At every remaining corner the strict determinant sign gives an angle strictly below $\pi$. In units of $\pi/6$ these strict bounds give weights $3,4,6$. If their sum is at most $24$, the sum of the actual positive angles is strictly less than $4\pi$. Since it is a positive multiple of $2\pi$, it is $2\pi$.
+{\par\raggedright\formal \lean{Tammes.angle} in \file{Tammes/GeoInterface.lean} and \lean{Tammes.Loc.angle_sum_w} in \file{Tammes/LocSum.lean}.\par}
+
+For each choice $r$ of vertex weights constant on antipodal pairs, compare the two weighted sums along two line segments in product space, changing the contact and the remaining products in separate segments. On both segments every face triple $(x,y,z)$ of edge products stays in the differentiable domain of the angle formula, where $|x|,|y|,|z|<1$ and the Gram determinant $1+2xyz-x^2-y^2-z^2$ is strictly positive. On each subinterval the mean-value theorem gives a linear relation in the $\delta_e$. After summing the subintervals and pairing antipodal edges it has the form $\sum_e J_{re}\delta_e=0$. Each coefficient belongs to an explicitly bounded interval obtained from the two triangles on that edge. The positive common scale of the coefficients can be absorbed in $J_{re}$.
+{\par\raggedright\formal \lean{Tammes.Loc.Good} in \file{Tammes/LocAngle.lean}, \lean{Tammes.Loc.K.BaseW.good} and \lean{Tammes.Loc.K.BaseW.relation} in \file{Tammes/LocSum.lean} and \lean{Lines.LocK.relation_half} in \file{Lines/Loc.lean}.\par}
+
+Assign to each edge an index of a row. The assignment is checked so that for each row $r$ there is a sign $t_r$ with $t_r\delta_e=|\delta_e|$ on all edges assigned to $r$. For $e$ assigned to $r$ take a lower bound for $J_{re}$. For the other edges take minus an upper bound for $|J_{re}|$. Denote these coefficients, in a common integer scale, by $a_{re}$. The row relation implies $\sum_e a_{re}|\delta_e|\le0$. The finite check verifies $\sum_r a_{re}>0$ for every edge. Summing the inequalities over $r$ therefore gives $\delta_e=0$ on all edges.
+{\par\raggedright\formal \lean{Tammes.Loc.K.winner} in \file{Tammes/LocSound.lean}, \lean{Lines.LocK.equal_half} in \file{Lines/Loc.lean}.\par}
+
+The Gram matrix of an initial nondegenerate face now agrees in the two configurations. It gives an orthogonal map on $\R^3$. Proceed across triangles in the checked order. Two known endpoints and the two new products determine the next unit vector up to reflection in the span of the endpoints. The prescribed determinant sign chooses the continuation. This constructs one orthogonal map on the whole lift. Relabelling the lines and taking their unit representatives gives the asserted congruence.
+{\par\raggedright\formal \lean{Tammes.Loc.map_of_edges} in \file{Tammes/LocPlace.lean}, \lean{Lines.LocK.map_half}, \lean{Lines.LocK.unique_lines} in \file{Lines/Loc.lean}.\par}
+
+\section{Passing from a wider box to local uniqueness}\label{wide}
+Let $\delta_e$ be the difference of the exact competitor and reference edge products. Start with intervals for these differences obtained from the enclosing coordinate table, the wide bound on the competitor and the separation bound on its contacts. On a given interval box enclose the derivatives of the weighted corner sums along the two segments used in the local argument. The resulting relation is $\sum_e J_e\delta_e=0$. Opposite edges have the same $\delta_e$. When the weights agree at opposite vertices, the two halves give the same sum and one may use just the quotient edges.
+
+For an edge to be shortened, the row bounds the contribution from every other edge on its current interval. The relation then bounds the distinguished contribution. A signed lower bound on its coefficient makes this a one-sided bound on $\delta_e$. Several such deductions may use the same coefficient enclosure; a later pass may recompute it on the smaller box. The finite interval tests verify each deduction with outward rounding. Induction carries every realization from the initial box into the last one. If that box lies inside the radius of local uniqueness, the reference is the only realization throughout the wider starting region.
+{\par\raggedright\formal \lean{Lines.LocK.half_zero}, \lean{Lines.LocK.Path.sound}, \lean{Lines.LocK.start_sound} and \lean{Lines.RefL.wide} in \file{Lines/LocPass.lean}.\par}
+
+For each of the four face lists the contraction starts from bounds chosen separately for its edges. A nonempty terminal box must lie within the local radius $9/2000$ for that list. From this inclusion the local uniqueness theorem gives congruence with the same reference packing.
+{\par\raggedright\formal \lean{L17.IsX.region0}, \lean{L17.IsX.region1}, \lean{L17.IsX.region2} and \lean{L17.IsX.region3} in \file{L17/Region0.lean} through \file{L17/Region3.lean}, using the corresponding local uniqueness theorems in \file{L17/Loc.lean}.\par}
+
+\subsection*{Regions with different bounds on different edges}
+A region gives each listed edge $ab$ a lower bound for
+$\delta_{ab}=\langle Y_a,Y_b\rangle-p_{ab}^{\rm tab}$, the difference from the reference table. It may also give an upper bound. An omitted upper endpoint is supplied by separation. The lower endpoint can be positive. The oriented determinants of all listed triangles must have one common strict sign. This last condition is preserved when a signed identification reverses all triangles together.
+
+A contraction tree starts with an interval box containing the region, including the errors between the table and the exact reference. At a cut the two closed intervals cover their parent. A pass of the weighted angle equations gives new intervals containing all surviving configurations of its parent. A leaf either has an empty interval or is contained in the narrow box where local uniqueness has already been proved. Induction therefore proves congruence for every competitor in the region. A terminal box of the map search can use this implication once its signed map identification and containment in the region have been verified.
+{\par\raggedright\formal \lean{Lines.LocK.NearR}, \lean{Lines.LocK.rg_start}, \lean{Lines.LocK.cut_sound}, \lean{Lines.LocK.Tree.sound}, \lean{Lines.LocK.region_lines} and \lean{Lines.Pair.ends_region} in \file{Lines/CertRegion.lean}.\par}
+
+The same optimal packing has two reference triangulations. For the first one the signed identifications offer the reference face lists $V_0,V_3$, and for the second they offer $V_1,V_2$. A surviving box needs only one signed identification into one of its applicable local regions. This permits boxes on different parts of the same triangulation to use different descriptions of the reference.
+
+For example, the region about $V_0$ allows a product difference $\delta_{9,29}$ as low as $-3001/100000$. The finite check verifies all the edge bounds for one signed identification of the map. The oriented faces of that identification supply the common determinant sign required by the local theorem.
+{\par\raggedright\formal \lean{L17.Reg0.region} in \file{L17/RegInst0.lean} and \lean{Lines.Pair.ends_regions} in \file{Lines/CertRegions.lean}.\par}
+
+\subsection*{Sixteen subintervals for each segment}
+On each of the two product-space segments, subdivide the segment parameter into sixteen equal intervals. On each interval enclose the derivatives using the ranges of the products on that interval. Multiplying these enclosures by the interval lengths and adding them bounds the weighted angle difference over the whole segment. This step reduces the overestimate arising from variation of the derivatives across a wide box.
+
+The four contraction trees have the following sizes. Each pass applies its rows to the box at that node. Each terminal box must have an empty interval or lie within the local radius $9/2000$ of its own reference.
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Reference face list & $V_0$ & $V_1$ & $V_2$ & $V_3$\\\midrule
+Passes & 264 & 278 & 277 & 266\\
+Rows & 6373 & 6646 & 6571 & 6343\\\bottomrule
+\end{tabular}\end{center}
+{\par\raggedright\formal The data are in \file{L17/RegData0.lean} through \file{L17/RegData3.lean}. The corresponding implications are \lean{L17.IsX.region0}, \lean{L17.IsX.region1}, \lean{L17.IsX.region2} and \lean{L17.IsX.region3} in \file{L17/Region0.lean} through \file{L17/Region3.lean}.\par}
+For both reference maps, the terminal-box checks and the four local implications therefore give congruence to the prescribed configuration, with an independent choice of signs for the lines.
+
+\section{Conclusion}\label{conclusion}
+At the reference coherence the signed enumeration puts any competitor on one of $1415$ face lists. The exclusion certificates rule out $1413$ of them. On each of the two remaining lists the subdivision tree gives a numbering in a region of local uniqueness. Every competitor is therefore congruent to the reference, which attains the stated coherence.
+{\par\raggedright\formal \lean{L17.Gen.search} in \file{L17/Gen.lean}, \lean{L17.COut.out} in \file{L17/COut.lean}, \lean{L17.fin0} and \lean{L17.fin1} in \file{L17/CEnd0.lean} and \file{L17/CEnd1.lean}. Their application in \lean{L17.lines17} in \file{L17/Proof.lean} uses \lean{L17.lines17_of_search} in \file{L17/End.lean}.\par}
+
+\begin{thebibliography}{9}
+\bibitem{chs} J. H. Conway, R. H. Hardin and N. J. A. Sloane,
+Packing lines, planes, etc.: packings in Grassmannian spaces,
+\emph{Experimental Mathematics} \textbf{5} (1996), 139--159.
+\href{https://arxiv.org/abs/math/0208004}{arXiv:math/0208004}.
+\end{thebibliography}
+\end{document}
+

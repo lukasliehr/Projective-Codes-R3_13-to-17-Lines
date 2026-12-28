@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Showcase14",
+  "solution_module": "Showcase14_WithProofs",
+  "theorem_names": [
+    "Lines14.optimal_14_lines"
+  ],
+  "definition_names": [
+    "Lines14.Point",
+    "Lines14.IsConfiguration",
+    "Lines14.lineAngle",
+    "Lines14.leastAngle",
+    "Lines14.IsContact",
+    "Lines14.Congruent",
+    "Lines14.IsUniqueMaximizer",
+    "Lines14.inDegrees",
+    "Lines14.X₀",
+    "Lines14.contacts"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
