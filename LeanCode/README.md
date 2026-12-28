@@ -63,8 +63,11 @@ lake build --log-level=warning
 lake build --log-level=warning Showcase16 Showcase16_WithProofs
 ```
 
-build all cases or, for example, the case of 16 lines. The option `--log-level=warning` is explained in the
-README of each case, for example in that of [16 lines](../16-Lines/README.md#building).
+build all cases or, for example, the case of 16 lines. With the option `--log-level=warning` Lake shows
+warnings and errors only. Without it Lake also prints many lines that begin with `PANIC at` and name a file
+of the compiler: they come from the part of Lean that translates definitions into executable code, which
+cannot treat the long stored numbers. The proofs do not use this code, the kernel checks the numbers
+themselves, and the build ends without an error.
 
 ## Checkers and soundness theorems
 

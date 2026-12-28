@@ -106,8 +106,8 @@ lower bound of a set `S` of real numbers, here the smallest element of a finite 
 
 In the statements below `contacts` is the list of the pairs of lines at the least angle, which the
 file gives in full, `!₂[x, y, z]` is the vector with the coordinates $(x,y,z)$, and `![x₀, …]` is
-the family with these entries. The README of each case states its theorem in mathematical language,
-with the coordinates of the best configuration and the list of the pairs.
+the family with these entries. The folder `AnalyticArguments` of each case states its theorem in
+mathematical language and proves it.
 
 ### 13 lines
 
@@ -283,8 +283,8 @@ theorem optimal_17_lines :
 - `comparator.json` in the folder of each case: Comparator configuration for the theorem and its
   definitions in the two showcase files.
 
-The README of each case lists the entry points of its own proof, and
-[LeanCode/README.md](LeanCode/README.md) describes the common libraries.
+The file `LeanCode/README.md` in the folder of each case lists the modules of its proof with their
+main theorems, and [LeanCode/README.md](LeanCode/README.md) describes the common libraries.
 
 ## Repository layout
 
@@ -299,7 +299,7 @@ The folder of each case has the same structure:
 
 | Path | Contents |
 | --- | --- |
-| `README.md` | The theorem in mathematical language and in Lean, the ideas of the proof, and the places of its parts in the Lean code. |
+| `README.md` | The theorem and its statement in Lean. |
 | `Showcase<n>.lean` | The statement of the theorem, with all definitions that it uses. It imports only Mathlib and has `sorry` in place of the proof. |
 | `Showcase<n>_WithProofs.lean` | The same statement with its proof. |
 | `comparator.json` | Comparator configuration for the theorem and its definitions. |
