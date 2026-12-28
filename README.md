@@ -38,8 +38,7 @@ column sets of lines that differ only by an orthogonal transformation count as o
 | [16](16-Lines) | 37.3773681406…° | $\sqrt{(5+2\sqrt5)/15}$ = 0.7946544722… | 30 | one: the six axes through opposite vertices and the ten axes through opposite faces of a regular icosahedron |
 | [17](17-Lines) | 35.2352971930…° | 0.8167896308… | 32 | one, with coordinates that are given up to $10^{-11}$ |
 
-For at most 12 lines the best packings are known, with a formalization in Lean (see
-[Background](#background)).
+For at most 12 lines the best packings are known, with a formalization in Lean.
 
 ## Preliminaries
 
@@ -250,33 +249,6 @@ theorem optimal_17_lines :
 
 </td></tr></table>
 
-## The ideas of the proof
-
-Let $X$ be the configuration of the theorem, and let $Y$ be a configuration of $n$ lines with
-$\theta(Y)\ge\theta(X)$. The $2n$ points $\pm y_i$ of the unit sphere form a set that is invariant
-under the antipodal map $x\mapsto-x$. Their convex hull, with its faces cut into triangles in the
-same way at opposite places, is a triangulation of the sphere that is invariant under the antipodal
-map. So it is described by a triangulation of the projective plane with only $n$ vertices.
-
-The angles at every vertex add up to $2\pi$, and the hull is convex at every edge. Weights for the
-vertices and for the edges combine these conditions into one inequality for a sum over the
-triangles, in which the term of a triangle depends only on its three sides. If upper bounds for the
-terms are too small together, then no configuration has this triangulation. Opposite edges have the
-same length, so one weight and one bound for each pair of opposite edges or triangles are enough.
-
-With weights that depend only on the numbers of neighbours of the vertices, this inequality leaves
-finitely many triangulations of the projective plane, which a search finds. For each of them except
-that of $X$, further inequalities of the same kind show that no configuration has it. For the
-triangulation of $X$, they show that the edges have nearly the same lengths as those of $X$. There
-the condition that the angles at the vertices add up to $2\pi$ shows that $Y$ and $X$ have the same
-lengths of the edges.
-
-The finite parts of the proof are certificates: exact data on which the Lean kernel evaluates a
-checker, with a theorem that derives the mathematical statement from an accepted check. The
-programs that found the data are not trusted and are not part of the proof. The README of each case
-describes the ideas in more detail, and its folder `AnalyticArguments` contains the proof in
-mathematical language.
-
 ## Lean entry points
 
 - `Showcase<n>.lean` in the folder of each case
@@ -356,52 +328,4 @@ lake exe cache get
 LEAN_NUM_THREADS=4 lake build --log-level=warning Showcase16 Showcase16_WithProofs
 ```
 
-Each file `Showcase<n>.lean` produces one expected `sorry` warning. The other warnings concern a
-deprecated tactic name, large exponents and an unused name. `unpack.py` needs Python 3 only.
-`LEAN_NUM_THREADS` is the number of modules that are compiled at a time. With the option
-`--log-level=warning` Lake shows warnings and errors only. Without it Lake also prints many lines
-that begin with `PANIC at` and name a file of the compiler: they come from the part of Lean that
-translates definitions into executable code, which cannot treat the long stored numbers. The proofs
-do not use this code, the kernel checks the numbers themselves, and the build ends without an error.
-
-| Number of lines | Modules of the proof | Archives | Unpacked | Compiled | CPU time of the build | Largest memory |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 13 | 1457 | 12.2 MB | 20.1 MB | 1.3 GB | 3.1 h | 7.8 GB |
-| 14 | 1292 | 62.5 MB | 103.1 MB | 4.1 GB | 20 h | 8.6 GB |
-| 15 | 567 | 16.7 MB | 24.5 MB | 1.2 GB | 4.2 h | 8.8 GB |
-| 16 | 285 | 3.2 MB | 5.5 MB | 0.7 GB | 68 min | 7.6 GB |
-| 17 | 5665 | 276.7 MB | 526.0 MB | 5.8 GB | 40 h | 10.3 GB |
-
-The second column counts the modules of this repository that the showcase file with the proof
-imports, together with this file. The column "Compiled" gives the disk space of the compiled files,
-without Mathlib. The largest memory is that of the process that needs most; it includes the compiled
-files that the process maps into its memory. The CPU time and the memory were measured on a server
-that ran other jobs. The program `leanchecker` of Lean has sent all compiled modules of the
-five cases through the kernel once more and accepted all of them; the times of the single modules add
-up to 72 hours.
-
-## Background
-
-* J. H. Conway, R. H. Hardin and N. J. A. Sloane found the arrangements numerically: *Packing lines,
-  planes, etc.: packings in Grassmannian spaces*, Experimental Mathematics 5 (1996), 139–159,
-  [arXiv:math/0208004](https://arxiv.org/abs/math/0208004), with a
-  [table of coordinates](https://neilsloane.com/grass/dim3/).
-* Henry Cohn, Javier Gómez-Serrano, Liudmyla Kryvonos, Lukas Liehr and Mitchell A. Taylor solved the
-  cases of at most 12 lines: [Small real projective codes](https://hexagonmath.org/2611.01288v1),
-  November 2026, with a Lean formalization in the repository
-  [line-packings](https://github.com/henrycohn/line-packings).
-
-A large part of the common library was written for the
-[Lean proofs of the Tammes problem](https://github.com/lkryvono/Tammes-15-to-23-Points), which treat
-points on the sphere in place of lines.
-
-## The reference proofs
-
-Earlier computer-assisted proofs of the five theorems, with programs that verify their own
-certificates, preceded the formalization. The Lean proofs follow their plan: the triangulation that
-is invariant under the antipodal map, the inequality for a triangulation with weights that take the
-convexity at the edges into account, the reduction to finitely many triangulations of the projective
-plane, and the comparison near the best configuration. The computations were made anew for the kernel
-of Lean, and none of the programs of the reference proofs is used. All weights are new. The list of
-triangulations, which comes from a program for the generation of graphs there, is replaced by a
-search in the kernel. The README of each case says more about the differences.
+Each file `Showcase<n>.lean` produces one expected `sorry` warning.

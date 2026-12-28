@@ -64,7 +64,7 @@ lake build --log-level=warning Showcase16 Showcase16_WithProofs
 ```
 
 build all cases or, for example, the case of 16 lines. The option `--log-level=warning` is explained in the
-[README](../README.md#building) of the repository.
+README of each case, for example in that of [16 lines](../16-Lines/README.md#building).
 
 ## Checkers and soundness theorems
 
